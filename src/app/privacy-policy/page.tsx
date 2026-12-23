@@ -408,7 +408,10 @@ export default function PrivacyPolicy() {
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>Exercising your rights and complaints.</strong> Contact us at{' '}
-            <a href={`mailto:${siteConfig.contactEmail}`} className="text-[#0062cc] underline">
+            <a
+              href={`mailto:${siteConfig.contactEmail.replace(' at ', '@')}`}
+              className="text-[#0062cc] underline"
+            >
               {siteConfig.contactEmail}
             </a>{' '}
             to exercise any of these rights; we will respond within the time limits the GDPR sets.
@@ -459,7 +462,10 @@ export default function PrivacyPolicy() {
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>Exercising your rights.</strong> Submit a request to{' '}
-            <a href={`mailto:${siteConfig.contactEmail}`} className="text-[#0062cc] underline">
+            <a
+              href={`mailto:${siteConfig.contactEmail.replace(' at ', '@')}`}
+              className="text-[#0062cc] underline"
+            >
               {siteConfig.contactEmail}
             </a>
             . We will verify your request using information associated with your interactions with

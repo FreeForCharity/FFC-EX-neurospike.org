@@ -87,6 +87,7 @@ const Footer: React.FC = () => {
               { name: 'Other Research: CNAGI', href: '/other-research-cnagi' },
               { name: 'Media & About', href: '/media-about' },
               { name: 'Substacky', href: '/substacky' },
+              { name: 'Updates', href: '/updates' },
               // FFC footer standard: every supported charity site links back
               // to the supporting org's hub. Always rendered — keep this
               // entry when customizing a fork.
@@ -180,7 +181,7 @@ const Footer: React.FC = () => {
               <div>
                 <p className="font-[500] text-[22px]">E-mail</p>
                 <a
-                  href={`mailto:${siteConfig.contactEmail}`}
+                  href={`mailto:${siteConfig.contactEmail.replace(' at ', '@')}`}
                   className="aria-font font-[500] text-[15px] hover:text-cyan-400 transition-colors break-all"
                 >
                   {siteConfig.contactEmail}

@@ -138,7 +138,7 @@ export const siteConfig: SiteConfig = {
   // Changing this back means deleting public/CNAME in the same change.
   url: 'https://neurospike.org',
   twitterHandle: '',
-  contactEmail: 'rlee@codex.stanford.edu',
+  contactEmail: 'info at neurospike.org',
   keywords: [
     'focused research organization',
     'FRO',
