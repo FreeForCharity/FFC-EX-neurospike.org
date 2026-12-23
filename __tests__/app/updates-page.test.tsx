@@ -16,7 +16,7 @@ describe('The Latest page', () => {
   it('renders the heading goldspruce asked for', () => {
     render(<UpdatesPage />)
 
-    expect(screen.getByRole('heading', { name: /The Latest From NeuroSpike/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Updates From NeuroSpike/i })).toBeInTheDocument()
   })
 
   it('renders every update', () => {
@@ -60,7 +60,7 @@ describe('The Latest page', () => {
   })
 
   it('exports page metadata for the route', () => {
-    expect(metadata.title).toBe('The Latest')
+    expect(metadata.title).toBe('Updates')
     expect(typeof metadata.description).toBe('string')
   })
 
