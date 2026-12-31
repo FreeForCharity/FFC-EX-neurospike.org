@@ -35,7 +35,7 @@ const NAV_BG = '#a3201c'
 
 /**
  * `external: true` renders a raw <a target="_blank" rel="noopener noreferrer">
- * instead of a next/link. It is deliberately kept with no entry using it yet.
+ * instead of a next/link.
  *
  * ONLY EVER USE IT WITH AN ABSOLUTE URL (https://...). A raw <a> is not
  * processed by Next, so a same-origin href like '/foo' bypasses `basePath`
@@ -46,23 +46,11 @@ const NAV_BG = '#a3201c'
  * destination belongs in the non-external branch, which is what next/link is
  * for. Raised by Copilot on #40.
  *
- * It arrived in #39 carrying a "The Latest From NeuroSpike" item pointed at
- * https://sites.google.com/view/neurospike/ -- the Google Site this repo was
- * migrated OFF. That target was removed rather than shipped: the migration's
- * measured result was zero sites.google.com and zero googleusercontent
- * references in the deployed pages, and a nav link is the single most
- * prominent place to undo that. It would also send visitors from the new site
- * back to the old one, where content diverges the moment either is edited.
- *
- * THE NEED BEHIND IT IS SERVED BY `/updates`. A prominent "The Latest From
- * NeuroSpike" entry is what was asked for; removing the Google Site target
- * answered only where it pointed. `/updates` is that destination on a site we
- * control, so the nav item below is a plain internal link and needs no
- * `external` treatment at all.
- *
- * The MECHANISM is still kept, still unused, for a genuine off-site
- * destination later -- a real Substack, say. Do not re-point it at the
- * Google Site.
+ * "The Latest From NeuroSpike" goes to the charity's own Google Site because
+ * the charity asked for exactly that (#20, 27 Sep 2026) and kept it on
+ * neurospike.org after we removed it here in #40. Do not remove it unless the
+ * charity asks.
+ * Our own /updates page is linked from the footer instead.
  */
 const links: { label: string; href: string; external?: boolean }[] = [
   { label: 'Neurospike', href: '/' },
@@ -70,7 +58,11 @@ const links: { label: string; href: string; external?: boolean }[] = [
   { label: 'Other Research: CNAGI', href: '/other-research-cnagi' },
   { label: 'Media & About', href: '/media-about' },
   { label: 'Substacky', href: '/substacky' },
-  { label: 'The Latest', href: '/updates' },
+  {
+    label: 'The Latest From NeuroSpike',
+    href: 'https://sites.google.com/view/neurospike/',
+    external: true,
+  },
 ]
 
 export default function SiteNav() {
@@ -110,10 +102,8 @@ export default function SiteNav() {
         </Link>
         {links.map((l) => {
           // One string for both branches. It was duplicated, and the two
-          // copies would have drifted the first time anyone restyled the nav
-          // while no entry used the external branch -- which is every day so
-          // far, since the branch is deliberately unused. Raised by Copilot
-          // on #40.
+          // copies would have drifted the first time anyone restyled the nav.
+          // Raised by Copilot on #40.
           const linkClass =
             'text-[13.5px] font-[500] text-white/90 hover:text-white no-underline whitespace-nowrap'
 

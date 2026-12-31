@@ -1,6 +1,6 @@
 # Posting an update
 
-Everything on **The Latest From NeuroSpike** (`/updates/`) comes from this
+Everything on **Updates From NeuroSpike** (`/updates/`) comes from this
 folder. You do not need to touch any page code.
 
 ## 1. Add a file here

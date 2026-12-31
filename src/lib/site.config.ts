@@ -128,17 +128,20 @@ export const siteConfig: SiteConfig = {
   // path yields `https://neurospike.org/FFC-EX-neurospike.org/...`, a URL
   // neither host serves.
   //
-  // CUT OVER 2026-10-01. neurospike.org was registered 2026-09-28 (Cloudflare
-  // Registrar, FFC account) and apex + www now point at GitHub Pages, so
-  // `public/CNAME` exists and .github/workflows/deploy.yml derives an EMPTY
-  // base path from its presence. Both halves moved in the same commit, which
-  // is what checkDeployOrigin in scripts/check-drift.mjs exists to require --
-  // it fails if either is done without the other.
+  // neurospike.org does not serve this repository yet (found 2026-12-23): the
+  // domain is claimed in GitHub Pages by the charity director's fork, because
+  // public/CNAME alone never claims a domain for a site published by a GitHub
+  // Actions workflow. Until the domain is set in this repository's Pages
+  // settings, this copy is served at the project address, so it has to build
+  // for it or every menu link leaves the copy.
   //
-  // Changing this back means deleting public/CNAME in the same change.
-  url: 'https://neurospike.org',
+  // TO SWITCH, in one change: add `public/CNAME` containing `neurospike.org`,
+  // set this to 'https://neurospike.org', move both security.txt files to it,
+  // and rerun `pnpm run check:drift` -- checkDeployOrigin fails if either half
+  // is done without the other.
+  url: 'https://freeforcharity.github.io',
   twitterHandle: '',
-  contactEmail: 'rlee@codex.stanford.edu',
+  contactEmail: 'info at neurospike.org',
   keywords: [
     'focused research organization',
     'FRO',

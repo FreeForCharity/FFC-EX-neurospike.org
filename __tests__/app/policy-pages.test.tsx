@@ -94,7 +94,10 @@ describe('Policy page rendering', () => {
     const emails = screen.getAllByText(siteConfig.contactEmail)
 
     for (const email of emails) {
-      expect(email.closest('a')).toHaveAttribute('href', `mailto:${siteConfig.contactEmail}`)
+      expect(email.closest('a')).toHaveAttribute(
+        'href',
+        `mailto:${siteConfig.contactEmail.replace(' at ', '@')}`
+      )
     }
   })
 

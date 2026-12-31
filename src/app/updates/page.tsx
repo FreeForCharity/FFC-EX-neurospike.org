@@ -6,7 +6,7 @@ import { updatesByYear, isSafeLinkUrl } from '@/data/updates'
 import { siteConfig } from '@/lib/site.config'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'The Latest',
+  title: 'Updates',
   description:
     'News and announcements from Neurospike FRO — funding, publications, advisors and milestones.',
   path: '/updates',
@@ -62,7 +62,7 @@ export default function Updates() {
 
   return (
     <PageShell>
-      <PageTitle>The Latest From NeuroSpike</PageTitle>
+      <PageTitle>Updates From NeuroSpike</PageTitle>
       <Lede>News and announcements from the FRO.</Lede>
 
       {years.length === 0 ? (
@@ -120,12 +120,16 @@ export default function Updates() {
       <P>
         Longer pieces are on <A href="/substacky">Substacky</A>. Press and interviews are on{' '}
         <A href="/media-about">Media &amp; About</A>. The project lead also writes at{' '}
-        <A href="https://fl0wstate.com/neuro/">fl0wstate.com/neuro</A>.
+        <A href="https://fl0wstate.com/neuro/">fl0wstate.com/neuro</A>, and working documents are on{' '}
+        <A href="https://sites.google.com/view/neurospike/">the NeuroSpike Google Site</A>.
       </P>
 
       <P>
         To suggest something for this page, email{' '}
-        <A href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</A>.
+        <A href={`mailto:${siteConfig.contactEmail.replace(' at ', '@')}`}>
+          {siteConfig.contactEmail}
+        </A>
+        .
       </P>
     </PageShell>
   )

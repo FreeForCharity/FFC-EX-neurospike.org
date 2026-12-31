@@ -11,10 +11,10 @@
 # the base path disappears and these lines move to the apex in the same change
 # -- scripts/check-drift.mjs fails if they get out of step.
 
-Contact: mailto:rlee@codex.stanford.edu
+Contact: mailto:info@neurospike.org
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://neurospike.org/.well-known/security.txt
-Canonical: https://neurospike.org/security.txt
-Policy: https://neurospike.org/vulnerability-disclosure-policy
-Acknowledgments: https://neurospike.org/security-acknowledgements
+Canonical: https://freeforcharity.github.io/FFC-EX-neurospike.org/.well-known/security.txt
+Canonical: https://freeforcharity.github.io/FFC-EX-neurospike.org/security.txt
+Policy: https://freeforcharity.github.io/FFC-EX-neurospike.org/vulnerability-disclosure-policy
+Acknowledgments: https://freeforcharity.github.io/FFC-EX-neurospike.org/security-acknowledgements
